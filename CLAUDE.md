@@ -1,7 +1,7 @@
 # CLAUDE.md — 13 Minutes: The Cuban Missile Crisis (13mins.geeb.us)
 
 Fan web adaptation of 13 Minutes (Daniel Skjold Pedersen & Asger Harding Granerud). Play the computer, or play a friend by invite link.
-TypeScript/Vite client (vanilla DOM, no framework) + Node WebSocket server. Repo: blinkingline/13minutes (branch `master`).
+TypeScript/Vite client (vanilla DOM, no framework) + Node WebSocket server. Repo: blinkingline/13minutes (branch `main`).
 
 ## Layout
 - `src/engine/` — the rules as a pure state machine (`rules.ts`: `apply(state, side, action)`; throws `RuleError`), cards (`cards.ts`), types. Shared by the client, the server and the AI. Dice/shuffles take a `rand` argument; the server uses crypto randomness.
@@ -23,4 +23,4 @@ TypeScript/Vite client (vanilla DOM, no framework) + Node WebSocket server. Repo
 `npm test` (rules + AI self-play + server over real sockets), `npm run build` (client + server bundle), `npm run dev` (client; run `npm run dev:server` for `/ws`).
 
 ## Deploy
-`./deploy.sh 13minutes` from the workspace root (VPS clone `/var/www/html/13minutes`: `git reset --hard origin/master && npm ci && npm run build`, then restart `13minutes.service`). First-time setup: `deploy/13minutes.service` → `/etc/systemd/system/`, `mkdir /home/gee/13minutes-data`, nginx vhost per `deploy/nginx.conf.snippet`.
+`./deploy.sh 13minutes` from the workspace root (VPS clone `/var/www/html/13minutes`: `git reset --hard origin/main && npm ci && npm run build`, then restart `13minutes.service`). First-time setup: `deploy/13minutes.service` → `/etc/systemd/system/`, `mkdir /home/gee/13minutes-data`, nginx vhost per `deploy/nginx.conf.snippet`.
