@@ -1,0 +1,51 @@
+/* geeb.us shared look: pale background, cream panels, dark ink outlines, chunky buttons with an offset shadow, system font.
+   Link this first in every game, then let the game's own CSS add its specifics. A game sets its own accent with
+   :root { --accent: #3f86cf }  (used for links, focus rings and highlights). */
+:root {
+  --ink: #26332b;          /* text and outlines */
+  --ink-soft: #5b6860;     /* secondary text */
+  --bg: #e9eedd;           /* page */
+  --paper: #fbf6e9;        /* panels and cards */
+  --paper-2: #f3ecd6;      /* nested panels, wells */
+  --gold: #f2c14e;         /* primary button */
+  --good: #5fa56a;
+  --bad: #c0463a;
+  --accent: #4e8a5a;
+  --line: 2px;             /* outline weight */
+  --radius: 12px;
+  --shadow: 0 3px 0 var(--ink);
+  --font: system-ui, "Segoe UI", Roboto, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100vh; background: linear-gradient(#dcebef, var(--bg) 35%, #dde6c9) fixed; color: var(--ink); font-family: var(--font); line-height: 1.4; }
+[hidden] { display: none !important; }
+a { color: var(--accent); }
+::selection { background: var(--gold); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* buttons: <button class="btn">, <a class="btn">; .alt = white, .good, .danger, .small */
+.btn, button.btn { font: inherit; font-weight: 650; display: inline-block; text-align: center; text-decoration: none; cursor: pointer;
+  background: var(--gold); color: var(--ink); border: var(--line) solid var(--ink); border-radius: 10px; padding: 8px 14px; box-shadow: var(--shadow); }
+.btn:hover:not(:disabled) { filter: brightness(1.05); }
+.btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.btn.alt { background: #fff; }
+.btn.good { background: var(--good); color: #fff; }
+.btn.danger { background: var(--bad); color: #fff; }
+.btn.small { padding: 4px 10px; font-size: .85rem; }
+.btn:disabled, .btn[aria-disabled=true] { opacity: .45; cursor: default; box-shadow: 0 3px 0 var(--ink-soft); }
+
+/* panels, banners, wells */
+.panel { background: var(--paper); border: var(--line) solid var(--ink); border-radius: var(--radius); padding: 10px 12px; margin-bottom: 10px; }
+.well { background: var(--paper-2); border: var(--line) solid color-mix(in srgb, var(--ink) 35%, transparent); border-radius: 10px; padding: 8px 10px; }
+.banner { background: #fff7d6; border: var(--line) solid var(--ink); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; }
+.banner input, .panel input[type=text], .panel input[type=email] { font: inherit; color: var(--ink); background: #fff; border: var(--line) solid var(--ink); border-radius: 8px; padding: 5px 8px; }
+.muted { color: var(--ink-soft); }
+.pill { display: inline-block; font-size: .72rem; font-weight: 700; border-radius: 99px; padding: 0 .6rem; background: var(--gold); border: 1.5px solid var(--ink); }
+.pill.wait { background: transparent; border-color: var(--ink-soft); color: var(--ink-soft); font-weight: 500; }
+
+/* modal / overlay (game over, dialogs) */
+.overlay, .modal-overlay { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(38, 51, 43, .45); }
+.dialog, .modal { background: var(--paper); color: var(--ink); border: 3px solid var(--ink); border-radius: 16px; box-shadow: 0 6px 0 var(--ink); padding: 18px 20px; max-width: min(92vw, 460px); width: 100%; }
+
+/* toast */
+#toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 9px 16px; border-radius: 10px; z-index: 30; max-width: 90vw; }
