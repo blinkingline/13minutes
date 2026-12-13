@@ -1,0 +1,9 @@
+# In /etc/nginx/sites-available/13mins.geeb.us, replace the `root`, `index` and `location /` lines of the 443 server with:
+    location / {
+        proxy_pass http://127.0.0.1:8794;              # Node server: serves dist/ and the /ws game socket
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_read_timeout 3600s;                      # keep idle games' sockets open
+    }

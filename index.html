@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>13 Minutes: The Cuban Missile Crisis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Oswald:wght@400;600;700&family=IM+Fell+English:ital@0;1&display=swap">
+</head>
+<body>
+
+<!-- ===================== INTRO SCREEN ===================== -->
+<div id="intro-screen" class="screen active">
+  <div class="intro-header">
+    <div class="title-line1">13 MINUTES</div>
+    <div class="title-line2">THE CUBAN MISSILE CRISIS &mdash; 1962</div>
+  </div>
+  <div class="intro-divider"></div>
+  <p class="intro-subtext">
+    A card-driven micro game of superpower brinkmanship.<br>
+    Play five strategy cards. Dominate battlegrounds.<br>
+    Do not trigger nuclear war.
+  </p>
+  <div class="mode-choice" id="mode-choice">
+    <button class="mode-btn on" data-mode="ai">Play the computer</button>
+    <button class="mode-btn" data-mode="online">Play a friend (invite link)</button>
+  </div>
+  <p style="font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:1rem;">Choose your side</p>
+  <div class="side-choice">
+    <button class="side-btn us" data-side="US">
+      <span class="flag-icon">🇺🇸</span>
+      KENNEDY<br>
+      <span style="font-size:0.7rem;font-weight:400;opacity:0.7">United States</span>
+    </button>
+    <button class="side-btn ussr" data-side="USSR">
+      <span class="flag-icon">☭</span>
+      KHRUSHCHEV<br>
+      <span style="font-size:0.7rem;font-weight:400;opacity:0.7">Soviet Union</span>
+    </button>
+  </div>
+  <button class="side-btn random" data-side="random">
+    🎲 &nbsp; Assign randomly
+  </button>
+  <div id="intro-hub" style="margin-top:1.5rem;font-size:0.8rem;"><a href="#" id="hub-link">&larr; Back to Games Hub</a></div>
+  <div style="margin-top:1rem;font-size:0.65rem;letter-spacing:0.1em;color:var(--ink-soft);">
+    By Daniel Skjold Pedersen &amp; Asger Harding Granerud
+  </div>
+</div>
+
+<!-- ===================== GAME SCREEN ===================== -->
+<div id="game-screen" class="screen">
+  <div class="game-layout">
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+      <span class="top-bar-title">13 MINUTES</span>
+      <span class="phase-indicator" id="phase-indicator">INITIATIVE</span>
+      <button class="top-btn" id="btn-rules">RULES</button>
+      <button class="top-btn" id="btn-newgame">NEW GAME</button>
+    </div>
+
+    <div class="online-bar" id="online-bar"></div>
+
+    <!-- LEFT PANEL (CPU) -->
+    <div class="left-panel">
+      <div class="panel-label" id="cpu-panel-label">OPPONENT</div>
+
+      <div class="player-info">
+        <div class="player-name" id="cpu-name-display">CPU — KHRUSHCHEV</div>
+        <div class="prestige-display">Prestige: <span id="cpu-prestige">0</span></div>
+      </div>
+
+      <div class="deck-pile">
+        <div>
+          <div class="deck-count" id="deck-count">9</div>
+          <div class="deck-label">Cards Remaining</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel-label">HAND</div>
+        <div class="cpu-hand" id="cpu-hand-display">
+          <div class="cpu-card-back"><span class="cuba-text">☭</span></div>
+          <div class="cpu-card-back"><span class="cuba-text">☭</span></div>
+        </div>
+      </div>
+
+      <div class="cube-pool" id="cpu-cubes"></div>
+
+      <!-- DEFCON TRACK -->
+      <div class="defcon-track">
+        <div class="panel-label">DEFCON — OPPONENT'S SPHERE</div>
+        <div class="defcon-row">
+          <span class="defcon-label">Military</span>
+          <div class="defcon-pips" id="cpu-defcon-orange">
+            <div class="defcon-pip orange"></div>
+            <div class="defcon-pip orange"></div>
+            <div class="defcon-pip orange"></div>
+          </div>
+        </div>
+        <div class="defcon-row">
+          <span class="defcon-label">Political</span>
+          <div class="defcon-pips" id="cpu-defcon-green">
+            <div class="defcon-pip green"></div>
+            <div class="defcon-pip green"></div>
+            <div class="defcon-pip green"></div>
+          </div>
+        </div>
+        <div class="defcon-row">
+          <span class="defcon-label">World Op.</span>
+          <div class="defcon-pips" id="cpu-defcon-purple">
+            <div class="defcon-pip purple"></div>
+            <div class="defcon-pip purple"></div>
+            <div class="defcon-pip purple"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CENTER PANEL -->
+    <div class="center-panel">
+      <div class="table-area">
+        <div class="zone ussr-zone" id="zone-cpu">
+          <div class="zone-label" id="cpu-zone-label">USSR SPHERE OF INFLUENCE</div>
+          <div class="zone-cards" id="cards-cpu"></div>
+        </div>
+        <div class="zone neutral-zone" id="zone-neutral">
+          <div class="zone-label">NEUTRAL ZONE</div>
+          <div class="zone-cards" id="cards-neutral"></div>
+        </div>
+        <div class="zone us-zone" id="zone-player">
+          <div class="zone-label" id="player-zone-label">US SPHERE OF INFLUENCE</div>
+          <div class="zone-cards" id="cards-player"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL (Player) -->
+    <div class="right-panel">
+      <div class="panel-label" id="player-panel-label">YOUR HAND</div>
+
+      <div class="player-info">
+        <div class="player-name" id="player-name-display">KENNEDY — US</div>
+        <div class="prestige-display">Prestige: <span id="player-prestige">0</span></div>
+      </div>
+
+      <div class="cube-pool" id="player-cubes"></div>
+
+      <!-- DEFCON TRACK (player) -->
+      <div class="defcon-track">
+        <div class="panel-label">DEFCON — YOUR SPHERE</div>
+        <div class="defcon-row">
+          <span class="defcon-label">Military</span>
+          <div class="defcon-pips" id="player-defcon-orange">
+            <div class="defcon-pip orange"></div>
+            <div class="defcon-pip orange"></div>
+            <div class="defcon-pip orange"></div>
+          </div>
+        </div>
+        <div class="defcon-row">
+          <span class="defcon-label">Political</span>
+          <div class="defcon-pips" id="player-defcon-green">
+            <div class="defcon-pip green"></div>
+            <div class="defcon-pip green"></div>
+            <div class="defcon-pip green"></div>
+          </div>
+        </div>
+        <div class="defcon-row">
+          <span class="defcon-label">World Op.</span>
+          <div class="defcon-pips" id="player-defcon-purple">
+            <div class="defcon-pip purple"></div>
+            <div class="defcon-pip purple"></div>
+            <div class="defcon-pip purple"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hand-area" id="player-hand-display"></div>
+
+      <!-- ACTION PANEL -->
+      <div class="action-panel" id="action-panel">
+        <div class="action-title">ACTION</div>
+        <div class="action-desc" id="action-desc">Select a card from your hand to play.</div>
+
+        <!-- INITIATIVE BIDDING -->
+        <div id="bid-ui">
+          <div class="initiative-section">
+            <div class="init-label">Bid Influence Cubes</div>
+            <div class="bid-controls">
+              <button class="bid-btn" data-bid="-1">− LESS</button>
+              <span class="bid-number" id="bid-input">0</span>
+              <button class="bid-btn" data-bid="1">MORE +</button>
+            </div>
+            <button class="confirm-bid-btn" id="confirm-bid-btn" >CONFIRM BID</button>
+          </div>
+        </div>
+
+        <!-- CARD PLAY UI -->
+        <div id="play-ui" style="display:none">
+          <div id="placement-ui" style="display:none">
+            <div class="cube-placement" id="cube-placement-area">
+              <div class="cube-placement-label" id="placement-label">Cubes to place</div>
+              <div class="cube-spinner">
+                <button class="bid-btn" data-cubes="-1">− FEWER</button>
+                <span class="cube-count" id="cube-count-display">1</span>
+                <button class="bid-btn" data-cubes="1">MORE +</button>
+              </div>
+              <div style="font-size:0.65rem;color:var(--ink-soft);margin-bottom:0.4rem;">
+                Then click a battleground to place.
+              </div>
+            </div>
+          </div>
+
+          <button class="action-btn command" id="btn-command">COMMAND (Place Cubes)</button>
+          <button class="action-btn event-play" id="btn-event">USE EVENT</button>
+          <button class="action-btn end-turn" id="btn-cancel" style="display:none">CANCEL</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM LOG -->
+    <div class="bottom-bar" id="game-log">
+      <em>The world holds its breath. October, 1962...</em>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== INITIATIVE OVERLAY ===================== -->
+<div class="initiative-overlay" id="initiative-overlay">
+  <div class="init-big" id="init-big-text">BIDDING FOR INITIATIVE</div>
+  <div class="init-result" id="init-result-text"></div>
+  <button class="init-continue-btn" id="init-continue-btn" style="display:none">CONTINUE →</button>
+</div>
+
+<!-- ===================== RULES MODAL ===================== -->
+<div class="modal-overlay" id="rules-modal">
+  <div class="modal-box">
+    <button class="modal-close" id="rules-close">✕</button>
+    <div class="modal-title">Rules Reference</div>
+    <div class="rules-section">
+      <h3>Objective</h3>
+      <p>Score the most Prestige at game end. Score 1 Prestige per battleground dominated (2 for Cuba). Avoid triggering Nuclear War.</p>
+    </div>
+    <div class="rules-section">
+      <h3>Turn Structure</h3>
+      <ul>
+        <li>1. Bid for Initiative — highest bid sets turn order; both bids removed.</li>
+        <li>2. Each player plays 1 card, draws 1 card. Repeat.</li>
+        <li>3. Game ends when both players hold 1 card and deck is empty.</li>
+      </ul>
+    </div>
+    <div class="rules-section">
+      <h3>Playing a Card</h3>
+      <p>Place the card face-up as a new battleground (neutral zone or your sphere). Then either:</p>
+      <ul>
+        <li><strong>Command</strong> — place/remove your own cubes on any single battleground (up to the card's number). Placing moves that card toward you; removing moves it away.</li>
+        <li><strong>Event</strong> — only on your own faction's cards or neutral (UN) cards. Follow the card's special instruction.</li>
+      </ul>
+      <p>If you play your opponent's card, they may use its Event before you take your Command.</p>
+    </div>
+    <div class="rules-section">
+      <h3>Domination &amp; Scoring</h3>
+      <p>You dominate a battleground if you have more cubes than your opponent. Ties go to whoever's sphere the card is in. Cuba (face-down card) is worth 2 Prestige.</p>
+    </div>
+    <div class="rules-section">
+      <h3>Aftermath</h3>
+      <p>After the last turn: the player with more cubes on the two leftover hand cards scores 1 Prestige. Then those cards' DEFCON symbols may trigger Nuclear War.</p>
+    </div>
+    <div class="rules-section">
+      <h3>Nuclear War</h3>
+      <p>If 3+ DEFCON symbols of the same colour are in your sphere of influence, you lose. If both players trigger it, no one wins.</p>
+    </div>
+    <div class="rules-section">
+      <h3>DEFCON Colours</h3>
+      <ul>
+        <li>🟠 Orange — Military</li>
+        <li>🟢 Green — Political</li>
+        <li>🟣 Purple — World Opinion</li>
+      </ul>
+    </div>
+    <div class="rules-section">
+      <h3>Cards</h3>
+      <ul>
+        <li><strong>US:</strong> Wave &amp; Smile, EXCOMM, U-2 Photographs, Quarantine, Public Protests</li>
+        <li><strong>USSR:</strong> Strategic Balance, Moscow is our Brain, MRBMs &amp; IRBMs, U-2 Downed, Fidel Castro</li>
+        <li><strong>Neutral (UN):</strong> Containment, To the Brink, U Thant</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== RESULTS MODAL ===================== -->
+<div class="modal-overlay" id="results-modal">
+  <div class="modal-box" style="text-align:center;">
+    <div class="modal-title">CRISIS RESOLVED</div>
+    <div class="result-title" id="result-title-text">VICTORY</div>
+    <div class="result-detail" id="result-detail-text"></div>
+    <table class="score-table" id="score-table">
+      <thead>
+        <tr>
+          <th>Battleground</th>
+          <th>Dominator</th>
+          <th>Prestige</th>
+        </tr>
+      </thead>
+      <tbody id="score-table-body"></tbody>
+    </table>
+    <div style="margin-top:1rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <button class="action-btn command" style="width:auto;padding:0.5rem 1.5rem;" id="res-again">PLAY AGAIN (same side)</button>
+      <button class="action-btn end-turn" style="width:auto;padding:0.5rem 1.5rem;" id="res-change">CHANGE SIDE</button>
+      <button class="action-btn end-turn" style="width:auto;padding:0.5rem 1.5rem;" id="res-hub">&larr; BACK TO GAMES HUB</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

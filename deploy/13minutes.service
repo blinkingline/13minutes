@@ -1,0 +1,28 @@
+# /etc/systemd/system/13minutes.service
+[Unit]
+Description=13 Minutes game server (static site + invite-link games)
+After=network.target
+
+[Service]
+User=gee
+WorkingDirectory=/var/www/html/13minutes
+Environment=NODE_ENV=production
+Environment=PORT=8794
+Environment=HOST=127.0.0.1
+Environment=STATIC_DIR=dist
+Environment=DATA_DIR=/home/gee/13minutes-data
+Environment=PUBLIC_URL=https://13mins.geeb.us
+Environment=HUB_URL=http://127.0.0.1:8790
+# geeb.us accounts: GEEB_SESSION_SECRET and GEEB_EVENT_KEY (same file as the hub); without it the game runs account-free
+EnvironmentFile=-/home/gee/geeb.env
+ExecStart=/usr/bin/node dist-server/main.mjs
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/gee/13minutes-data
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
