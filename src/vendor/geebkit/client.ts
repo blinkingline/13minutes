@@ -71,3 +71,12 @@ export function bggButtonHtml(hub: string, user: HubUser | null | undefined, log
   return user.bgg ? '<button class="btn alt" id="o-bgg">Log on BGG</button>'
     : hub ? `<a class="btn alt" id="o-bgg-setup" href="${hub.replace(/\/$/, '')}/#profile" target="_blank" rel="noopener">Set your BGG name to log plays</a>` : '';
 }
+
+/** Solo games (no server of their own): tell the hub a run just ended, so a signed-in player gets the result by email. Call once per finished game; does nothing for guests. */
+export function reportSolo(hub: string, r: { game: string; outcome: 'won' | 'lost' | 'finished'; score?: number; detail?: string; id?: string }): void {
+  if (!hub) return;
+  const id = r.id ?? Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+  try {
+    void fetch(`${hub.replace(/\/$/, '')}/api/solo`, { method: 'POST', credentials: 'include', keepalive: true, headers: { 'content-type': 'text/plain' }, body: JSON.stringify({ ...r, id }) }).catch(() => { /* hub down or signed out */ });
+  } catch { /* never affects play */ }
+}
