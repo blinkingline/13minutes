@@ -57,7 +57,7 @@ body::before {
 }
 
 .intro-header .title-line1 {
-  font-family:'Oswald',sans-serif;
+  font-family:var(--font);
   font-size: clamp(3rem,8vw,5.5rem);
   font-weight:700;
   letter-spacing:0.15em;
@@ -67,7 +67,7 @@ body::before {
 }
 
 .intro-header .title-line2 {
-  font-family:'Oswald',sans-serif;
+  font-family:var(--font);
   font-size: clamp(0.9rem,2.5vw,1.3rem);
   font-weight:400;
   letter-spacing:0.4em;
@@ -83,7 +83,7 @@ body::before {
 }
 
 .intro-subtext {
-  font-family:'IM Fell English',serif;
+  font-family:var(--font);
   font-style:italic;
   color:var(--ink);
   font-size:1rem;
@@ -105,7 +105,7 @@ body::before {
   border:2px solid;
   background:transparent;
   cursor:pointer;
-  font-family:'Oswald',sans-serif;
+  font-family:var(--font);
   font-size:1.1rem;
   font-weight:600;
   letter-spacing:0.1em;
@@ -179,7 +179,7 @@ body::before {
 }
 
 .top-bar-title {
-  font-family:'Oswald',sans-serif;
+  font-family:var(--font);
   font-size:1rem;
   font-weight:600;
   letter-spacing:0.2em;
@@ -200,7 +200,7 @@ body::before {
   background:transparent;
   border:1px solid rgba(38,51,43,0.25);
   color:var(--ink);
-  font-family:'Special Elite',monospace;
+  font-family:var(--font);
   font-size:0.75rem;
   padding:0.25rem 0.75rem;
   cursor:pointer;
@@ -248,7 +248,7 @@ body::before {
   color:var(--ink);
   min-height:52px;
   line-height:1.6;
-  font-family:'IM Fell English',serif;
+  font-family:var(--font);
   font-style:italic;
   max-height:80px;
   overflow-y:auto;
@@ -256,7 +256,7 @@ body::before {
 
 /* PANEL LABELS */
 .panel-label {
-  font-family:'Oswald',sans-serif;
+  font-family:var(--font);
   font-size:0.65rem;
   font-weight:600;
   letter-spacing:0.3em;
@@ -275,7 +275,7 @@ body::before {
 }
 
 .player-name {
-  font-family:'Oswald',sans-serif;
+  font-family:var(--font);
   font-size:1rem;
   font-weight:700;
   letter-spacing:0.1em;
@@ -340,7 +340,7 @@ body::before {
   display:flex;
   align-items:center;
   justify-content:center;
-  font-family:'Oswald',sans-serif;
+  font-family:var(--font);
   font-size:0.65rem;
   letter-spacing:0.2em;
   color:var(--ink-soft);
@@ -350,7 +350,7 @@ body::before {
 }
 
 .cpu-card-back .cuba-text {
-  font-family:'Oswald',sans-serif;
+  font-family:var(--font);
   font-size:0.9rem;
   font-weight:700;
   letter-spacing:0.3em;
@@ -383,7 +383,7 @@ body::before {
   background:#fff;
   border:2px solid #26332b;
   color:var(--ink);
-  font-family:'Oswald',sans-serif;
+  font-family:var(--font);
   font-size:1.1rem;
   width:42px;
   text-align:center;
@@ -395,7 +395,7 @@ body::before {
   border:1px solid rgba(38,51,43,0.25);
   color:var(--ink);
   font-size:0.7rem;
-  font-family:'Oswald',sans-serif;
+  font-family:var(--font);
   letter-spacing:0.05em;
   padding:0 0.5rem;
   height:28px;
@@ -410,7 +410,7 @@ body::before {
   background:rgba(212,160,23,0.2);
   border:1px solid var(--ussr-gold);
   color:#8a6500;
-  font-family:'Special Elite',monospace;
+  font-family:var(--font);
   font-size:0.7rem;
   padding:0.3rem 0.6rem;
   cursor:pointer;
@@ -441,7 +441,7 @@ body::before {
 }
 
 .zone-label {
-  font-family:'Oswald',sans-serif;
+  font-family:var(--font);
   font-size:0.6rem;
   letter-spacing:0.3em;
   text-transform:uppercase;
@@ -536,7 +536,7 @@ body::before {
 .bg-card-side-banner.neutral { background: var(--neutral-blue); }
 
 .bg-card-side-text {
-  font-family:'Oswald',sans-serif;
+  font-family:var(--font);
   font-weight:700;
   font-size:0.55rem;
   letter-spacing:0.25em;
@@ -565,7 +565,7 @@ body::before {
 }
 
 .bg-card-name {
-  font-family:'Oswald',sans-serif;
+  font-family:var(--font);
   font-size:0.6rem;
   font-weight:700;
   color:var(--ink);
@@ -582,7 +582,7 @@ body::before {
   display:flex;align-items:center;justify-content:center;
   font-size:0.5rem;
   font-weight:700;
-  font-family:'Oswald',sans-serif;
+  font-family:var(--font);
   flex-shrink:0;
 }
 .defcon-badge.orange { background:#e07020; color:#fff; }
@@ -596,7 +596,7 @@ body::before {
   width:18px;
   height:18px;
   display:flex;align-items:center;justify-content:center;
-  font-family:'Oswald',sans-serif;
+  font-family:var(--font);
   font-size:0.6rem;
   font-weight:700;
   flex-shrink:0;
@@ -624,7 +624,7 @@ body::before {
   border-top:1px solid rgba(0,0,0,0.1);
   padding-top:0.2rem;
   min-height:28px;
-  font-family:'IM Fell English',serif;
+  font-family:var(--font);
 }
 
 /* CUBES ON BATTLEGROUND — in-flow section at the bottom of the card content */
@@ -711,7 +711,7 @@ body::before {
 .hc-banner.neutral { background:var(--neutral-blue); }
 
 .hc-banner-text {
-  font-family:'Oswald',sans-serif;
+  font-family:var(--font);
   font-weight:700;
   font-size:0.45rem;
   letter-spacing:0.2em;
@@ -730,7 +730,7 @@ body::before {
 }
 
 .hc-name {
-  font-family:'Oswald',sans-serif;
+  font-family:var(--font);
   font-size:0.7rem;
   font-weight:700;
   color:var(--ink);
@@ -748,7 +748,7 @@ body::before {
 .hc-event {
   font-size:0.58rem;
   color:var(--ink-faded);
-  font-family:'IM Fell English',serif;
+  font-family:var(--font);
   font-style:italic;
   line-height:1.3;
   flex:1;
@@ -782,7 +782,7 @@ body::before {
   font-size:0.72rem;
   color:var(--ink);
   line-height:1.5;
-  font-family:'IM Fell English',serif;
+  font-family:var(--font);
   font-style:italic;
   margin-bottom:0.5rem;
   min-height:40px;
@@ -791,7 +791,7 @@ body::before {
 .action-btn {
   width:100%;
   padding:0.4rem 0.75rem;
-  font-family:'Oswald',sans-serif;
+  font-family:var(--font);
   font-size:0.75rem;
   font-weight:600;
   letter-spacing:0.1em;
@@ -851,7 +851,7 @@ body::before {
   margin-bottom:0.4rem;
 }
 .cube-count {
-  font-family:'Oswald',sans-serif;
+  font-family:var(--font);
   font-size:1.2rem;
   color:var(--ink);
   min-width:24px;
@@ -938,7 +938,7 @@ body::before {
 .modal-close:hover { background:#fff; }
 
 .modal-title {
-  font-family:'Oswald',sans-serif;
+  font-family:var(--font);
   font-size:1.3rem;
   font-weight:700;
   letter-spacing:0.15em;
@@ -949,7 +949,7 @@ body::before {
 
 .rules-section { margin-bottom:1rem; }
 .rules-section h3 {
-  font-family:'Oswald',sans-serif;
+  font-family:var(--font);
   font-size:0.85rem;
   font-weight:600;
   letter-spacing:0.15em;
@@ -963,14 +963,14 @@ body::before {
   font-size:0.78rem;
   line-height:1.6;
   color:var(--ink);
-  font-family:'IM Fell English',serif;
+  font-family:var(--font);
   margin-bottom:0.3rem;
 }
 .rules-section ul { padding-left:1.2rem; }
 
 /* RESULTS MODAL */
 .result-title {
-  font-family:'Oswald',sans-serif;
+  font-family:var(--font);
   font-size:2rem;
   font-weight:700;
   letter-spacing:0.2em;
@@ -984,7 +984,7 @@ body::before {
 .result-title.nuke { color:#ff6600; }
 
 .result-detail {
-  font-family:'IM Fell English',serif;
+  font-family:var(--font);
   font-style:italic;
   font-size:1rem;
   text-align:center;
@@ -1002,11 +1002,11 @@ body::before {
   padding:0.4rem 0.6rem;
   border:1px solid rgba(38,51,43,0.25);
   font-size:0.8rem;
-  font-family:'IM Fell English',serif;
+  font-family:var(--font);
 }
 .score-table th {
   background:rgba(251,246,233,0.92);
-  font-family:'Oswald',sans-serif;
+  font-family:var(--font);
   font-size:0.7rem;
   letter-spacing:0.1em;
   color:var(--ink);
@@ -1026,7 +1026,7 @@ body::before {
 }
 .initiative-overlay.open { display:flex; }
 .init-big {
-  font-family:'Oswald',sans-serif;
+  font-family:var(--font);
   font-size:clamp(1.2rem,3vw,2rem);
   font-weight:700;
   letter-spacing:0.2em;
@@ -1035,7 +1035,7 @@ body::before {
   text-align:center;
 }
 .init-result {
-  font-family:'IM Fell English',serif;
+  font-family:var(--font);
   font-style:italic;
   font-size:1rem;
   color:var(--ink);
@@ -1046,7 +1046,7 @@ body::before {
   background:rgba(212,160,23,0.2);
   border:1px solid var(--ussr-gold);
   color:#8a6500;
-  font-family:'Oswald',sans-serif;
+  font-family:var(--font);
   font-size:0.9rem;
   padding:0.5rem 2rem;
   cursor:pointer;
@@ -1064,7 +1064,7 @@ body::before {
   max-width:200px;
   font-size:0.72rem;
   line-height:1.5;
-  font-family:'IM Fell English',serif;
+  font-family:var(--font);
   font-style:italic;
   color:var(--ink);
   z-index:100;
@@ -1092,7 +1092,7 @@ body::before {
   border-radius:4px;
 }
 .deck-count {
-  font-family:'Oswald',sans-serif;
+  font-family:var(--font);
   font-size:1.1rem;
   color:var(--ink);
 }
@@ -1132,7 +1132,7 @@ body::before {
 
 /* ===================== MODE / ONLINE ===================== */
 .mode-choice { display:flex; gap:0.5rem; margin-bottom:1.2rem; }
-.mode-btn { font-family:'Special Elite',monospace; font-size:0.8rem; padding:0.45rem 1rem; border:1px solid rgba(38,51,43,0.4); background:transparent; color:var(--ink); cursor:pointer; letter-spacing:0.05em; }
+.mode-btn { font-family:var(--font); font-size:0.8rem; padding:0.45rem 1rem; border:1px solid rgba(38,51,43,0.4); background:transparent; color:var(--ink); cursor:pointer; letter-spacing:0.05em; }
 .mode-btn.on { background:var(--ink); color:#fbf6e9; }
 .online-bar { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; padding:0.4rem 1rem; background:#fff7d6; border-bottom:1px solid rgba(38,51,43,0.25); font-size:0.8rem; }
 .online-bar:empty { display:none; }
@@ -1144,3 +1144,16 @@ body::before {
 .hidden-bid { opacity:0.6; font-style:italic; }
 .bg-card-inner.reacting, .battleground.picked { outline:3px solid #d9822b; }
 .zone-btns { display:flex; flex-direction:column; gap:0.4rem; }
+
+/* ---- geeb.us look: every control is a hub button (gold = the main action, white = the rest) ---- */
+.top-btn, .mode-btn, .action-btn, .init-continue-btn, .confirm-bid-btn, .bid-btn, .modal-close, .online-bar button, .online-bar a.btn {
+  font: inherit; font-weight: 650; letter-spacing: 0; text-transform: none; cursor: pointer;
+  background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 10px; box-shadow: 0 3px 0 var(--ink); }
+.top-btn:hover:not(:disabled), .mode-btn:hover, .action-btn:hover:not(:disabled), .bid-btn:hover, .modal-close:hover { background: #fff; filter: brightness(1.05); color: var(--ink); }
+.top-btn:active, .mode-btn:active, .action-btn:active:not(:disabled), .bid-btn:active, .confirm-bid-btn:active, .init-continue-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.mode-btn.on, .action-btn.command, .action-btn.event-play, .init-continue-btn, .confirm-bid-btn { background: var(--gold); color: var(--ink); }
+.action-btn:disabled, .confirm-bid-btn:disabled { opacity: .45; cursor: default; box-shadow: 0 3px 0 var(--ink-soft); }
+.side-btn { font: inherit; background: var(--paper); border: 2px solid var(--ink); border-radius: 12px; box-shadow: 0 3px 0 var(--ink); }
+.side-btn.us { color: #1a3a6b; } .side-btn.ussr { color: #8b1a1a; } .side-btn.random { color: var(--ink); background: var(--gold); }
+.side-btn:hover { color: inherit; filter: brightness(1.04); }
+.side-btn.us:hover { color: #1a3a6b; border-color: var(--ink); } .side-btn.ussr:hover { color: #8b1a1a; border-color: var(--ink); } .side-btn.random:hover { color: var(--ink); }
