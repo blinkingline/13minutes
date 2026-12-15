@@ -66,10 +66,10 @@ export async function logOnBgg(objectId: number, summary: string): Promise<boole
 }
 /** The button's click: with a saved BGG password the hub records the play itself; otherwise (or if that fails) BGG's form opens with the summary copied.
  *  Returns the message to show and whether the play is now logged. Call from a click handler. */
-export async function logPlayOnBgg(hub: string, user: HubUser | null | undefined, game: string, room: string, objectId: number, summary: string): Promise<{ message: string; logged: boolean }> {
+export async function logPlayOnBgg(hub: string, user: HubUser | null | undefined, game: string, room: string, objectId: number, summary: string, solo = false): Promise<{ message: string; logged: boolean }> {
   if (hub && user?.bggLogin) {
     try {
-      const r = await fetch(`${hub.replace(/\/$/, '')}/api/bgg/log`, { method: 'POST', credentials: 'include', headers: { 'content-type': 'text/plain' }, body: JSON.stringify({ game, room }) });
+      const r = await fetch(`${hub.replace(/\/$/, '')}/api/bgg/log`, { method: 'POST', credentials: 'include', headers: { 'content-type': 'text/plain' }, body: JSON.stringify(solo ? { game, solo: room } : { game, room }) });
       if (r.ok) return { message: 'Logged on BGG ✓', logged: true };
       const err = ((await r.json().catch(() => ({}))) as { error?: string }).error;
       const copied = await logOnBgg(objectId, summary);
@@ -88,10 +88,25 @@ export function bggButtonHtml(hub: string, user: HubUser | null | undefined, log
 }
 
 /** Solo games (no server of their own): tell the hub a run just ended, so a signed-in player gets the result by email. Call once per finished game; does nothing for guests. */
-export function reportSolo(hub: string, r: { game: string; outcome: 'won' | 'lost' | 'finished'; score?: number; detail?: string; id?: string }): void {
-  if (!hub) return;
+export function reportSolo(hub: string, r: { game: string; outcome: 'won' | 'lost' | 'finished'; score?: number; detail?: string; id?: string }): string {
+  if (!hub) return '';
   const id = r.id ?? Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
   try {
     void fetch(`${hub.replace(/\/$/, '')}/api/solo`, { method: 'POST', credentials: 'include', keepalive: true, headers: { 'content-type': 'text/plain' }, body: JSON.stringify({ ...r, id }) }).catch(() => { /* hub down or signed out */ });
   } catch { /* never affects play */ }
+  return id;
+}
+
+/** Puts a "Log to BGG" control for a finished solo game into `host` (once the hub says who is signed in). `id` is the one reportSolo returned. Nothing appears for guests. */
+export async function mountSoloBgg(host: HTMLElement, o: { hub: string; game: string; id: string; objectId: number; summary: string }): Promise<void> {
+  host.textContent = '';
+  if (!o.hub || !o.id) return;
+  const user = await fetchMe(o.hub); if (!user) return;
+  let logged = false, note = '';
+  const draw = () => {
+    host.innerHTML = bggButtonHtml(o.hub, user, logged) + (note ? ` <span class="sub">${note.replace(/[<>&]/g, ' ')}</span>` : '');
+    const b = host.querySelector<HTMLElement>('#o-bgg');
+    if (b) b.onclick = async () => { const r = await logPlayOnBgg(o.hub, user, o.game, o.id, o.objectId, o.summary, true); logged = r.logged; note = logged ? '' : r.message; draw(); };
+  };
+  draw();
 }
