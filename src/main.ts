@@ -8,7 +8,9 @@ import { Side, State, TOTAL_CUBES, Zone, otherSide } from "./engine/types";
 import { CUBA_SVG } from "./ui/cuba";
 import { Net, NetStatus, getToken, saveToken } from "./net";
 import type { Meta, S2C, SeatNames } from "./protocol";
-import { NextInfo, fetchNext, parseRoomHash, seatLink, signInUrl } from "./vendor/geebkit/client";
+import { NextInfo, PlayInfo, bggButtonHtml, fetchNext, fetchPlay, logPlayOnBgg, parseRoomHash, playSummary, seatLink, signInUrl, watchLogged } from "./vendor/geebkit/client";
+
+const BGG_ID = 203828; // BoardGameGeek id of 13 Minutes
 
 const HUB: string = import.meta.env.VITE_HUB_URL ?? "";
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -22,7 +24,7 @@ let introMode: "ai" | "online" = "ai";
 interface Online {
   room: string; net: Net; state: State | null; seat: 0 | 1; status: NetStatus;
   present: [boolean, boolean]; joined: [boolean, boolean]; names: SeatNames; account: { name: string } | null;
-  meta: Meta | null; next: NextInfo | null; full: boolean; rematchAsked: boolean; oppRematch: boolean;
+  meta: Meta | null; next: NextInfo | null; play: PlayInfo | null; full: boolean; rematchAsked: boolean; oppRematch: boolean;
 }
 let online: Online | null = null;
 let local: { state: State; me: Side } | null = null;
@@ -501,6 +503,18 @@ function renderResult(v: State) {
     again.textContent = o.rematchAsked ? "WAITING FOR FRIEND…" : o.oppRematch ? "ACCEPT REMATCH (sides swap)" : "REMATCH (sides swap)";
     (again as HTMLButtonElement).disabled = o.rematchAsked || !o.present[1 - o.seat];
     change.textContent = "MENU";
+    $("res-bgg")?.remove();
+    if (o.account) {
+      const w = el("span"); w.id = "res-bgg"; w.innerHTML = bggButtonHtml(HUB, o.next?.user, o.play?.logged).replace('class="btn alt"', 'class="action-btn end-turn" style="width:auto;padding:0.5rem 1.5rem;"');
+      const b = w.querySelector<HTMLElement>("#o-bgg");
+      if (b) b.onclick = async () => {
+        const room = o.room;
+        const r = await logPlayOnBgg(HUB, o.next?.user, "13minutes", room, BGG_ID, playSummary(o.play, "13 Minutes, played online. Location: Gee's Game Hub."));
+        toast(r.message);
+        if (r.logged) { if (o.play) o.play.logged = true; render(); } else watchLogged(HUB, "13minutes", room, (i) => { if (online?.room === room) { online.play = i; render(); } });
+      };
+      if (w.firstElementChild) $("res-hub").before(w);
+    }
   } else { again.textContent = "PLAY AGAIN (same side)"; (again as HTMLButtonElement).disabled = false; change.textContent = "CHANGE SIDE"; }
   if (!$("res-close")) {
     const c = el("button", "action-btn end-turn", "VIEW TABLE"); c.id = "res-close"; c.style.cssText = "width:auto;padding:0.5rem 1.5rem;";
@@ -577,6 +591,7 @@ function refreshNext(room: string) {
     if (!online || online.room !== room || !online.account) return;
     const n = await fetchNext(HUB, "13minutes", room);
     if (n && online && online.room === room) { online.next = n; render(); }
+    if (online && online.room === room && online.state?.stage === "over") { const pl = await fetchPlay(HUB, "13minutes", room); if (pl && online && online.room === room) { online.play = pl; render(); } }
   }, 700);
 }
 
@@ -603,7 +618,7 @@ function startOnline(room: string) {
   const opts = pendingOpts; pendingOpts = undefined;
   const o: Online = {
     room, state: null, seat: 0, status: "connecting", present: [false, false], joined: [false, false], names: [null, null],
-    account: null, meta: null, next: null, full: false, rematchAsked: false, oppRematch: false,
+    account: null, meta: null, next: null, play: null, full: false, rematchAsked: false, oppRematch: false,
     net: new Net(room, { status: (st) => { o.status = st; render(); }, msg: (m) => onMsg(o, m) }, opts),
   };
   online = o; o.net.connect(); render();
